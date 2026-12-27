@@ -1,0 +1,8 @@
+*.sqlite*
+*.db*
+*.csv
+.env*
+exports/
+__pycache__/
+.venv/
+*.pyc

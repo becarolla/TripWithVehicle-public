@@ -1,0 +1,7 @@
+{
+  "name": "@trip/planner-core",
+  "version": "0.2.0",
+  "description": "Local complete journey planner",
+  "main": "src/index.ts",
+  "dependencies": {}
+}

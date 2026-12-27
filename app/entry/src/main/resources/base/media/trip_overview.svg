@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="184" viewBox="0 0 360 184">
+  <!-- Illustrative round trip only. No map tiles or user locations. -->
+  <path d="M19 100C13 62 50 33 102 39c43 5 69-22 115-23 65-2 123 22 123 81 0 45-50 65-100 62-40-2-57 14-108 11C69 168 26 148 19 100Z" fill="#F7FBF9"/>
+  <g fill="#D6E7E1">
+    <path d="M43 69q13-16 39-20l9 24-40 13zM89 48l23-1 4 18-18 6zM54 95l37-12 9 21-41 12zM62 124l42-12 12 39q-32-5-54-27zM113 109l34-12 14 46-35 11zM129 46l38-9 9 30-31 11zM158 94l28-10 7 26-28 9zM168 128l24-7 4 31-21 3zM270 36q27 6 39 20l-23 24-29-16zM290 88l26-25q11 14 11 32l-20 10zM275 92l22 20-27 31-20-19zM307 118l12 5q-10 16-31 22z"/>
+  </g>
+  <path d="M219 11c-18 30 28 49 17 76-8 19-34 35-15 84" fill="none" stroke="#B3DDDA" stroke-width="13" stroke-linecap="round"/>
+  <path d="M202 92l50 13M205 129l39 4" stroke="#F7FBF9" stroke-width="13"/>
+  <g fill="#A8CDB5">
+    <circle cx="58" cy="117" r="6"/><circle cx="49" cy="110" r="4"/><circle cx="163" cy="48" r="6"/><circle cx="154" cy="55" r="4"/><circle cx="308" cy="119" r="7"/><circle cx="297" cy="125" r="4"/><circle cx="199" cy="140" r="5"/>
+  </g>
+  <path d="M79 100h39q12 0 12-12v-9q0-14 14-14h105q22 0 22 22v14q0 24-24 24H146" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M130 86v-7q0-14 14-14h105q22 0 22 22v14q0 24-24 24H146" fill="none" stroke="#00786B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M79 100h39q12 0 12-12" fill="none" stroke="#00786B" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <path d="M183 59l7 6-7 6m37 48-7 6 7 6" stroke="#00786B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="77" cy="104" r="25" fill="#C2DED4"/>
+  <circle cx="77" cy="100" r="25" fill="#FFFFFF"/>
+  <circle cx="77" cy="100" r="22" fill="#D5F0E8"/>
+  <circle cx="80" cy="90" r="3" fill="#005F54"/>
+  <path d="M70 101l1-4 6-3 4 6 5 1m-9-6-2 8 5 4 1 5m-6-9-3 6-4 2" fill="none" stroke="#005F54" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="249" cy="65" rx="13" ry="5" fill="#00695C"/>
+  <path d="M249 65c-7-8-25-25-25-39a25 25 0 0 1 50 0c0 14-18 31-25 39Z" fill="#00695C" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M238 22h22v15h-22zM245 22v-4h8v4M238 27l11 3 11-3m-11 2v3" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="146" cy="130" r="27" fill="#A8CEC0"/>
+  <circle cx="146" cy="125" r="27" fill="#FFFFFF"/>
+  <circle cx="146" cy="125" r="24" fill="#00695C"/>
+  <path d="M134 125l4-9h16l4 9v8h-24zM135 125h22m-19 8v3m16-3v3m-16-7h2m12 0h2" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>

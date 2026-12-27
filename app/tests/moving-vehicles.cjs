@@ -1,0 +1,111 @@
+// Use the real confirmation callbacks, in-memory store and fixture map.
+const assert = require('node:assert/strict');
+
+module.exports = async ({page, repo, load, f, place, recovery, pushed, frame, setParams}) => {
+  const service=load('application/JourneyServiceV2').journeyServiceV2;
+  const reset=async()=>{ await repo.editRecords(data=>data.clear()); setParams({}); };
+  const bike={vehicleId:'bike-1',kind:'ebike',currentPlaceId:f.O.id,goalPlaceId:f.H.id,usableThisTrip:true};
+  const car={vehicleId:'car-1',kind:'car',currentPlaceId:f.C.id,goalPlaceId:f.G.id,usableThisTrip:true};
+  const setup=async()=>{
+    await reset();
+    await repo.savePlaces(f.input().points.map(place));
+    await repo.saveProfile({profileId:'test',vehicles:[bike,car],knownParkingPlaceIds:[],homePlaceId:f.H.id});
+    const real=load('application/TripService').tripService;
+    await real.startPlanningSession();
+    AppStorage.setOrCreate('pendingErrandId',f.D.id);
+    const c=page('ConfirmPage');await c.refresh();assert.equal(c.errorText,'');
+    assert.deepEqual(c.vehicles.map(v=>v.currentPlaceId),[f.H.id,f.G.id]);
+    c.origin=place(f.O);
+    c.setVehiclePlace('bike-1',place(f.O),true);
+    c.setVehiclePlace('car-1',place(f.C),true);
+    return c;
+  };
+  let c=await setup();
+  const original=await repo.loadProfile();
+  const before=JSON.stringify(c.vehicles);
+  const count=pushed.length;
+  await c.confirm();
+  assert.equal(c.moving.length,2,c.errorText);
+  assert.equal(c.busy,false);
+  assert.equal(await repo.loadJourneyV2(),null,'no calculation before confirmation');
+  c.toggleMove('car-1',false);
+  c.toggleMove('car-1',false);
+  assert.deepEqual(c.omitted,['car-1'],'repeated native switch events are idempotent');
+  assert.equal(c.onBackPress(),true);
+  assert.equal(c.onBackPress(),false);
+  assert.equal(JSON.stringify(c.vehicles),before);
+  assert.equal(pushed.length,count);
+  await c.confirm();assert.deepEqual(c.omitted,[]);
+  c.toggleMove('bike-1');c.toggleMove('car-1');await c.acceptMoves();
+  assert.equal(c.moving.length,2);assert.equal(pushed.length,count);
+  assert.equal(await repo.loadJourneyV2(),null);
+  c.toggleMove('bike-1');
+  await Promise.all([c.acceptMoves(),c.acceptMoves()]);
+  assert.equal(pushed.length,count+1,c.errorText);
+  assert.equal(pushed.at(-1).url,'pages/JourneyPlanPage');
+  await frame();
+  const single=await service.load();
+  assert.deepEqual(single.journey.input.vehicles.map(v=>v.id),['bike-1']);
+  assert.ok(!single.journey.input.points.some(p=>p.id===f.C.id || p.id===f.G.id));
+  assert.deepEqual(await repo.loadProfile(),original);
+  assert.equal(c.vehicles[1].usable,false);
+  assert.equal(c.vehicles[1].currentPlaceId,f.C.id);
+  c.onPageHide();
+  console.log('PASS two moving vehicles: back, zero selection, duplicate taps, one confirmed vehicle, no profile write');
+
+  c=await setup();
+  await c.confirm();await c.acceptMoves();await frame();
+  assert.equal(c.moving.length,0);
+  assert.deepEqual((await service.load()).journey.input.vehicles.map(v=>v.id),['bike-1','car-1']);
+  c.onPageHide();
+  c=await setup();
+  c.vehicles[1].currentPlaceId=f.G.id;
+  assert.equal((await c.movesToReview()).length,1);
+  const adjacent=place(f.pt('alias',f.G.lat+0.00004));
+  await repo.savePlaces([adjacent]);
+  c.vehicles[1].currentPlaceId=adjacent.placeId;
+  assert.equal((await c.movesToReview()).length,1);
+  c.vehicles[1].currentPlaceId=f.C.id;
+  c.vehicles[1].usable=false;
+  assert.equal((await c.movesToReview()).length,0);
+  c.vehicles[1].usable=true;
+  c.vehicles.push({...c.vehicles[0],vehicleId:'bike-2'});
+  await c.confirm();
+  assert.equal(c.moving.length,3);
+  c.toggleMove('bike-1');c.onPageHide();
+  assert.deepEqual(c.moving,[]);assert.deepEqual(c.omitted,[]);
+  console.log('PASS all retained, same ID, 8m tolerance, disabled car, 3 moving vehicles, invalidation on hide');
+
+  await reset();
+  const originalFacts={revision:'two-move',tripId:'prior',state:'needsReview',task:'done',
+    reason:'test',origin:place(f.D),personGoal:place(f.H),canPlan:true,missing:[],vehicles:[
+      {id:'bike-1',kind:'ebike',status:'pendingPickup',point:place(f.P),goal:place(f.H),parkingId:'P',note:'自行车棚'},
+      {id:'car-1',kind:'car',status:'parked',point:place(f.C),goal:place(f.G),parkingId:'C',note:'原车位'}]};
+  await repo.editRecords(data=>data.set('recovery.v3',JSON.stringify(originalFacts)));
+  setParams({recoveryRevision:originalFacts.revision});
+  const r=page('ConfirmPage');await r.refresh();await r.confirm();
+  assert.equal(r.moving.length,2,r.errorText);
+  r.toggleMove('car-1');await r.acceptMoves();await frame();
+  const saved=await service.load();
+  assert.ok(saved,r.errorText);
+  assert.deepEqual(saved.journey.input.vehicles.map(v=>v.id),['bike-1']);
+  assert.deepEqual(saved.deferredVehicleIds,['car-1']);
+  assert.equal((await recovery.read()).vehicles.length,2);
+  assert.equal((await recovery.read()).vehicles[1].note,'原车位');
+  const plan=page('JourneyPlanPage');plan.onPageShow();await frame();
+  plan.actOnSelection();assert.match(plan.question,/未选车辆.*停车位置和备注.*清除/);
+  assert.equal(plan.onBackPress(),true);
+  assert.equal((await recovery.read()).revision,originalFacts.revision);
+  plan.actOnSelection();plan.answer();await frame();
+  assert.equal(pushed.at(-1).url,'pages/JourneyExecutePage',plan.errorText);
+  const after=await recovery.read();
+  assert.deepEqual(after.vehicles.map(v=>v.id),['bike-1']);
+  assert.equal(after.vehicles[0].note,'自行车棚');
+  await repo.editRecords(data=>{
+    assert.equal(data.has('parking.kept.v1'),false);
+    assert.ok(!JSON.stringify([...data.values()]).includes('原车位'));
+  });
+  plan.onPageHide();r.onPageHide();
+  await reset();
+  console.log('PASS remaining trip: clear excluded car only upon adoption and keep the original bike note');
+};

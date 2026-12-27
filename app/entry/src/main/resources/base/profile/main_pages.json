@@ -1,0 +1,14 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ProfilePage",
+    "pages/SearchPage",
+    "pages/ConfirmPage",
+    "pages/PlanPage",
+    "pages/ExecutePage",
+    "pages/JourneyPlanPage",
+    "pages/JourneyExecutePage",
+    "pages/RecoveryPage",
+    "pages/PrivacyPage"
+  ]
+}

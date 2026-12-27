@@ -1,0 +1,12 @@
+{
+  "name": "trip-with-vehicle-planner-core",
+  "version": "0.2.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "node scripts/check.cjs --build-only",
+    "test": "node scripts/check.cjs"
+  },
+  "devDependencies": { "typescript": "4.9.5" }
+}

@@ -1,0 +1,21 @@
+# 构建与本地配置（不提交真实 Key）
+node_modules/
+.cache/
+build/
+.hvigor/
+build-profile.json5.bak
+*.log
+local.properties
+.idea/
+.sign/
+
+# DevEco 26.0.0 writes signing paths/passwords here; publish the unsigned template only.
+/build-profile.json5
+*.p12
+*.p7b
+*.csr
+*.cer
+*.jks
+
+# 开发者构建配置：从 BuildConfig.template.ets 复制后填写，不提交
+entry/src/main/ets/config/BuildConfig.ets

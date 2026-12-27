@@ -1,0 +1,7 @@
+{
+  "layered-image":
+  {
+    "background" : "$media:trip_field",
+    "foreground" : "$media:trip_mark"
+  }
+}
