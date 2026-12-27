@@ -1,5 +1,7 @@
 # 带车出行 · TripWithVehicle
 
+[MITNC-1.1 · No Capture](LICENSE)
+
 <img src="app/entry/src/main/resources/base/media/trip_icon.png" width="88" alt="带车出行图标" align="right">
 
 **去和回，一起算。** 一款面向 HarmonyOS 的往返出行规划应用。它把人、车、办事地点和最后的停车位置放进同一次计算。
@@ -70,3 +72,9 @@ if (!(Test-Path "$config/BuildConfig.ets")) {
 用 DevEco Studio 打开 `app`，保留它与 `planner-core` 的相对位置，完成依赖同步。模板可用于未签名构建。真机使用自己的应用标识、匹配的签名和 Map Kit 服务配置。需要调整包名时，请同时核对 AppScope 和构建配置中的对应项。
 
 仓库不包含签名、开发者凭据、真实问卷入口或线上服务地址。反馈、隐私说明和可选计数服务的配置见 [config](app/entry/src/main/ets/config)。请勿把真实密钥或签名文件提交到仓库。这里提供源码，不分发安装包或测试资格。
+
+## 许可证
+
+本项目的原创代码和文档采用 [MIT + No Capture License 1.1](LICENSE)（`LicenseRef-MITNC-1.1`）。未被条款排除的使用者可按许可证使用、修改、分发和商用。具体排除条件见许可证第 2 节。第三方依赖、SDK 和地图服务各自遵循原有许可及服务条款。
+
+[许可证上游与版本说明](https://github.com/the-shop/mitnc/tree/v1.1)
